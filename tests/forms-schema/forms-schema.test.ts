@@ -5134,13 +5134,14 @@ describe('STRIPE submission event', () => {
   })
   test('should allow STRIPE payment display detail keys in element mappings', () => {
     for (const key of [
-      'STRIPE_CHECKOUT_SESSION_ID',
       'STRIPE_PAYMENT_INTENT_ID',
+      'STRIPE_RECEIPT_NUMBER',
       'STRIPE_CUSTOMER_EMAIL',
       'STRIPE_CARD_BRAND',
       'STRIPE_CREDIT_CARD_MASK',
       'STRIPE_AMOUNT',
       'STRIPE_CREATED_DATE_TIME',
+      'STRIPE_CHARGED_DATE_TIME',
     ]) {
       const { error } = formSchema.validate({
         name: 'string',
