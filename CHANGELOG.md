@@ -7,12 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [13.4.0] - 2026-12-02
+
 ### Added
 
 - `paymentStepEmailTemplateId` to form validation
 - `STRIPE` payment form event and Stripe payment display detail keys to form validation
 - `Forms.getStripePayment()`
 - `Approvals.getStripePayment()`
+
+### Dependencies
+
+- update @oneblink/sdk-core to [10.4.0-beta.3](https://github.com/oneblink/sdk-core-js/blob/master/CHANGELOG.md) (from [10.3.0-beta.1](https://github.com/oneblink/sdk-core-js/blob/master/CHANGELOG.md))
 
 ## [13.3.0] - 2026-11-19
 
