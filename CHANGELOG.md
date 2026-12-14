@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `isArchived` to submission meta returned from `Forms.searchSubmissions()` and `Forms.getFormSubmissionMeta()`
+
 ## [13.4.0] - 2026-12-02
 
 ### Added
