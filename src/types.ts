@@ -138,6 +138,11 @@ export type FormSubmissionHistorySearchParameters = BaseSearchOptions & {
    * to search all
    */
   isValid?: boolean
+  /**
+   * Search for only archived submissions, only non-archived ones, or omit this
+   * property to search all
+   */
+  isArchived?: boolean
   /** Search for submission that contain this title */
   submissionTitle?: string
   /** Search for submissions based on the external Id */
