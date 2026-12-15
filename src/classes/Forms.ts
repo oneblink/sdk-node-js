@@ -870,6 +870,7 @@ export default class Forms extends OneBlinkAPI {
    *     submissionDateFrom: '2018-08-16T05:28:26.448Z',
    *     submissionDateTo: '2019-08-16T05:28:26.448Z',
    *     isValid: true,
+   *     isArchived: false,
    *     submissionTitle: 'Smith',
    *   }
    *   forms
@@ -929,6 +930,11 @@ export default class Forms extends OneBlinkAPI {
     if (typeof options.isValid === 'boolean') {
       searchParams = Object.assign(searchParams, {
         isValid: options.isValid,
+      })
+    }
+    if (typeof options.isArchived === 'boolean') {
+      searchParams = Object.assign(searchParams, {
+        isArchived: options.isArchived,
       })
     }
     if (typeof options.submissionTitle === 'string') {

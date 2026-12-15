@@ -238,4 +238,71 @@ describe('Forms SDK Class', () => {
       })
     })
   })
+
+  describe('searchSubmissions()', () => {
+    const searchRequestMock = vi.fn()
+
+    beforeEach(() => {
+      vi.resetModules()
+      searchRequestMock.mockResolvedValue({
+        formSubmissionMeta: [],
+        meta: { limit: 100, offset: 0 },
+      })
+      vi.doMock('../src/lib/one-blink-api', () => ({
+        default: class {
+          searchRequest(...args: unknown[]) {
+            return searchRequestMock(...args)
+          }
+        },
+      }))
+    })
+
+    afterEach(() => {
+      vi.clearAllMocks()
+      vi.resetModules()
+    })
+
+    test('should pass isArchived when provided as true', async () => {
+      const forms = await getFormsSdk()
+      await forms.searchSubmissions({
+        formId: 1,
+        isArchived: true,
+      })
+
+      expect(searchRequestMock).toHaveBeenCalledWith('/form-submission-meta', {
+        formId: 1,
+        isArchived: true,
+        offset: 0,
+        limit: undefined,
+      })
+    })
+
+    test('should pass isArchived when provided as false', async () => {
+      const forms = await getFormsSdk()
+      await forms.searchSubmissions({
+        formId: 1,
+        isArchived: false,
+      })
+
+      expect(searchRequestMock).toHaveBeenCalledWith('/form-submission-meta', {
+        formId: 1,
+        isArchived: false,
+        offset: 0,
+        limit: undefined,
+      })
+    })
+
+    test('should omit isArchived when not provided', async () => {
+      const forms = await getFormsSdk()
+      await forms.searchSubmissions({
+        formId: 1,
+      })
+
+      expect(searchRequestMock).toHaveBeenCalledWith('/form-submission-meta', {
+        formId: 1,
+        offset: 0,
+        limit: undefined,
+      })
+    })
+  })
 })
