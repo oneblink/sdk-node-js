@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `columnSpan` to form element validation
 - `isArchived` parameter to `Forms.searchSubmissions()`
 - `isArchived` to submission meta returned from `Forms.searchSubmissions()` and `Forms.getFormSubmissionMeta()`
 - `approvalStepLabel` to `PAYMENT_DETAIL` element mappings in form validation

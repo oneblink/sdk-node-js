@@ -1,6 +1,7 @@
 import Joi from 'joi'
 import {
   baseSchemas,
+  fullWidthSchemas,
   name,
   conditionallyShowSchemas,
   customCssClasses,
@@ -10,6 +11,7 @@ export const type = 'infoPage'
 
 export default Joi.object({
   ...baseSchemas,
+  ...fullWidthSchemas,
   name,
   ...conditionallyShowSchemas,
   formId: Joi.number().required(),

@@ -32,6 +32,15 @@ export const baseSchemas = {
       .min(1),
     otherwise: Joi.any().strip(),
   }),
+  columnSpan: Joi.number().valid(4, 6, 8),
+}
+
+/**
+ * Spread after `baseSchemas` on elements that are always full width and cannot
+ * be resized.
+ */
+export const fullWidthSchemas = {
+  columnSpan: Joi.any().strip(),
 }
 
 export const hint = htmlString

@@ -1,6 +1,7 @@
 import Joi from 'joi'
 import {
   baseSchemas,
+  fullWidthSchemas,
   name,
   conditionallyShowSchemas,
   customCssClasses,
@@ -11,6 +12,7 @@ export const type = 'form'
 
 export default Joi.object({
   ...baseSchemas,
+  ...fullWidthSchemas,
   name,
   ...readOnlySchemas,
   formId: Joi.number().required(),
