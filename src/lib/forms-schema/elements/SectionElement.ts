@@ -1,6 +1,7 @@
 import Joi from 'joi'
 import {
   baseSchemas,
+  fullWidthSchemas,
   label,
   hint,
   conditionallyShowSchemas,
@@ -13,6 +14,7 @@ export const type = 'section'
 
 const schema: Joi.ObjectSchema = Joi.object({
   ...baseSchemas,
+  ...fullWidthSchemas,
   label,
   hint,
   hintPosition,

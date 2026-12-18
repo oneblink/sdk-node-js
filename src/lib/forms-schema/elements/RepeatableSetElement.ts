@@ -1,6 +1,7 @@
 import Joi from 'joi'
 import {
   baseSchemas,
+  fullWidthSchemas,
   name,
   label,
   hint,
@@ -18,6 +19,7 @@ export const type = 'repeatableSet'
 
 const schema: Joi.ObjectSchema = Joi.object({
   ...baseSchemas,
+  ...fullWidthSchemas,
   name,
   label,
   hint,
