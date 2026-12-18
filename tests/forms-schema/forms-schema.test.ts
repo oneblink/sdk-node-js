@@ -5201,6 +5201,71 @@ describe('STRIPE submission event', () => {
     })
     expect(error?.message).toContain('must be one of')
   })
+  test('should allow approvalStepLabel on PAYMENT_DETAIL element mappings', () => {
+    const { error, value } = formSchema.validate({
+      name: 'string',
+      description: 'string',
+      formsAppEnvironmentId: 1,
+      formsAppIds: [1],
+      organisationId: 'ORGANISATION_00000000001',
+      postSubmissionAction: 'FORMS_LIBRARY',
+      isMultiPage: false,
+      tags: [],
+      elements: [],
+      isAuthenticated: true,
+      submissionEvents: [
+        {
+          type: 'FRESHDESK_CREATE_TICKET',
+          configuration: {
+            mapping: [
+              {
+                freshdeskFieldName: 'payment',
+                type: 'PAYMENT_DETAIL',
+                key: 'STRIPE_PAYMENT_INTENT_ID',
+                approvalStepLabel: 'Approval Payment',
+              },
+            ],
+          },
+        },
+      ],
+    })
+    expect(error).toBe(undefined)
+    expect(
+      value.submissionEvents[0].configuration.mapping[0].approvalStepLabel,
+    ).toBe('Approval Payment')
+  })
+  test('should strip approvalStepLabel on non-PAYMENT_DETAIL element mappings', () => {
+    const { error, value } = formSchema.validate({
+      name: 'string',
+      description: 'string',
+      formsAppEnvironmentId: 1,
+      formsAppIds: [1],
+      organisationId: 'ORGANISATION_00000000001',
+      postSubmissionAction: 'FORMS_LIBRARY',
+      isMultiPage: false,
+      tags: [],
+      elements: [],
+      isAuthenticated: true,
+      submissionEvents: [
+        {
+          type: 'FRESHDESK_CREATE_TICKET',
+          configuration: {
+            mapping: [
+              {
+                freshdeskFieldName: 'submissionId',
+                type: 'SUBMISSION_ID',
+                approvalStepLabel: 'Approval Payment',
+              },
+            ],
+          },
+        },
+      ],
+    })
+    expect(error).toBe(undefined)
+    expect(
+      value.submissionEvents[0].configuration.mapping[0].approvalStepLabel,
+    ).toBe(undefined)
+  })
 })
 
 describe('CP_HCMS submission event', () => {

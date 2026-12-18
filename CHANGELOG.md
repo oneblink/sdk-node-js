@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `isArchived` parameter to `Forms.searchSubmissions()`
 - `isArchived` to submission meta returned from `Forms.searchSubmissions()` and `Forms.getFormSubmissionMeta()`
+- `approvalStepLabel` to `PAYMENT_DETAIL` element mappings in form validation
 
 ## [13.4.0] - 2026-12-02
 

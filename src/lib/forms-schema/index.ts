@@ -159,6 +159,11 @@ const generateFormWorkflowEventElementMappingKeys = (
     then: Joi.valid(...paymentDetailKeys).required(),
     otherwise: Joi.any().strip(),
   }),
+  approvalStepLabel: Joi.when('type', {
+    is: 'PAYMENT_DETAIL',
+    then: Joi.string(),
+    otherwise: Joi.any().strip(),
+  }),
 })
 
 const pdfConfiguration = {
